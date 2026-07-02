@@ -1,0 +1,44 @@
+# Requisitos del proyecto — Deteccion de EPP con YOLO26
+# Entorno: Python 3.11.9 (.venv)
+#
+# IMPORTANTE (PyTorch con CUDA 12.6):
+#   torch/torchvision con sufijo +cu126 requieren el indice de PyTorch.
+#   Instalar TODO con:
+#     pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
+
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+# --- Deep learning / modelo ---
+torch==2.11.0+cu126
+torchvision==0.26.0+cu126
+ultralytics==8.4.37
+
+# --- Vision e imagen ---
+opencv-python==4.13.0.92
+pillow==12.1.1
+
+# --- Datos / computo ---
+numpy==2.4.3
+pandas==3.0.2
+scipy==1.17.1
+PyYAML==6.0.3
+
+# --- Graficos ---
+matplotlib==3.10.8
+seaborn==0.13.2
+
+# --- Descarga de datasets ---
+kagglehub          # D2 (Kaggle Safety) y D3 (SH17)
+roboflow           # D4 (Safety Gloves) y D5 (gloves-7zhos)
+python-dotenv      # Carga ROBOFLOW_API_KEY desde .env (no versionado)
+
+# --- Higiene de datos (Dedup perceptual de imagenes) ---
+imagehash
+
+# --- Notebooks ---
+jupyter==1.1.1
+ipykernel==7.2.0
+
+# --- App de demostracion del MVP (demo_epp.py) ---
+gradio
+imageio-ffmpeg     # ffmpeg embebido: transcodifica el video de salida a H.264 (reproducible en navegador)

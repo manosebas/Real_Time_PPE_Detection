@@ -15,6 +15,9 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
+# Credenciales (no versionar; ver .env.example)
+.env
+
 # OS
 Thumbs.db
 Desktop.ini
@@ -29,12 +32,28 @@ Desktop.ini
 .idea/
 
 # Documentos del proyecto (no son codigo)
-CLAUDE.md
-Contenido\ del\ Curso.txt
-Desarrollo.txt
 Propuesta\ de\ Tesis\ Manolo\ Iniguez.pdf
 Proyecto\ Final\ \#2.pdf
 Propuesta\ de\ Tesis\ Manolo\ Iniguez.docx
 ProyectoFinal.txt
 
-03_1_Demostracion/
+# Recursos (videos/imagenes raw) — no se versionan
+Recursos/
+
+# Pruebas: ignorada por defecto; solo se versionan las evidencias y clips seleccionados
+Pruebas/*
+!Pruebas/evidencias/
+!Pruebas/procesado_casa_raw.mp4
+!Pruebas/procesado_obra_raw3_highlight.mp4
+!Pruebas/procesado_obra_raw5_highlight.mp4
+
+# Carpetas de trabajo (no van al repo)
+0. Intentos/
+1. Repositorio/
+2. Documento Escrito/
+3. Simposio/
+4. Presentacion y Defensa/
+
+# Notas y documentos de planificacion (todos los .md y notas)
+*.md
+NOTAS.txt
