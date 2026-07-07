@@ -8,7 +8,7 @@ Es un MVP funcional desarrollado como proyecto final de la Maestría en la Unive
 
 ## Cómo funciona
 
-El modelo detecta seis clases: `helmet`, `vest`, `gloves`, `person`, `head` y `hands`. La verificación de cumplimiento no usa estimación de pose: las clases `head` y `hands` se detectan directamente y sirven como evidencia. Una cabeza visible sin casco encima, o una mano visible sin guante, indican incumplimiento; cuando no hay evidencia suficiente el resultado se marca como *no verificable* para no generar avisos falsos.
+El modelo detecta seis clases: `helmet`, `vest`, `gloves`, `person`, `head` y `hands`. La verificación de cumplimiento no usa estimación de pose. Las clases `head` y `hands` se detectan directamente y sirven como evidencia. Una cabeza visible sin casco encima, o una mano visible sin guante, indican incumplimiento. Cuando no hay evidencia suficiente el resultado se marca como *no verificable* para no generar avisos falsos.
 
 Cada EPP se asocia a la persona más cercana por contención de cajas, y el veredicto por persona (CUMPLE / NO CUMPLE / NO VERIFICABLE) combina el estado de los tres equipos.
 
@@ -24,11 +24,15 @@ Grabaciones de interior con cámara cercana, usadas para validar que cada pieza 
 
 <table>
   <tr>
-    <td align="center"><img src="Pruebas/evidencias/ideal_1_nada.png" width="180" alt="Sin EPP"><br><sub><b>Sin EPP</b><br>FALTA casco · resto N/V</sub></td>
-    <td align="center"><img src="Pruebas/evidencias/ideal_3_chaleco.png" width="180" alt="Solo chaleco"><br><sub>Solo chaleco</sub></td>
-    <td align="center"><img src="Pruebas/evidencias/ideal_5_casco.png" width="180" alt="Solo casco"><br><sub>Solo casco</sub></td>
-    <td align="center"><img src="Pruebas/evidencias/ideal_4_guantes.png" width="180" alt="Solo guantes"><br><sub>Solo guantes</sub></td>
-    <td align="center"><img src="Pruebas/evidencias/ideal_6_todo.png" width="180" alt="EPP completo"><br><sub><b>EPP completo</b><br>CUMPLE</sub></td>
+    <td align="center"><img src="Pruebas/evidencias/ideal_1_nada.png" width="270" alt="Sin EPP"><br><sub><b>Sin EPP</b> · FALTA casco, resto N/V</sub></td>
+    <td align="center"><img src="Pruebas/evidencias/ideal_3_chaleco.png" width="270" alt="Solo chaleco"><br><sub>Solo chaleco</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="Pruebas/evidencias/ideal_5_casco.png" width="270" alt="Solo casco"><br><sub>Solo casco</sub></td>
+    <td align="center"><img src="Pruebas/evidencias/ideal_4_guantes.png" width="270" alt="Solo guantes"><br><sub>Solo guantes</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="Pruebas/evidencias/ideal_6_todo.png" width="270" alt="EPP completo"><br><sub><b>EPP completo</b> · CUMPLE</sub></td>
   </tr>
 </table>
 
@@ -48,7 +52,7 @@ Trabajadores con el EPP correcto, detectados y marcados como **CUMPLE**.
   </tr>
 </table>
 
-Escena con varias personas simultáneas. Cada trabajador recibe un identificador de seguimiento y su propio veredicto; la barra superior resume cuántos cumplen, cuántos no y cuántos quedan no verificables. Se observan a la vez cascos, chalecos, cabezas y guantes detectados.
+Escena con varias personas simultáneas. Cada trabajador recibe un identificador de seguimiento y su propio veredicto, y la barra superior resume cuántos cumplen, cuántos no y cuántos quedan no verificables. Se observan a la vez cascos, chalecos, cabezas y guantes detectados.
 
 <img src="Pruebas/evidencias/real_4_multiples.png" width="640" alt="Múltiples trabajadores en obra">
 
@@ -83,7 +87,7 @@ En `Pruebas/` también se incluye un video procesado completo (`procesado_casa_r
 | `requirements.txt` | Dependencias del proyecto |
 | `.env.example` | Plantilla de variables de entorno |
 
-Los sufijos `_H200` corresponden a las versiones que se ejecutan en el servidor de entrenamiento; las variantes sin sufijo se ejecutan en la máquina local para evaluación y demostración.
+Los sufijos `_H200` corresponden a las versiones que se ejecutan en el servidor de entrenamiento. Las variantes sin sufijo se ejecutan en la máquina local para evaluación y demostración.
 
 ---
 
@@ -139,11 +143,13 @@ cp .env.example .env
 
 El dataset resultante suma unas 70.000 anotaciones. `person` domina por ser la clase de contexto, mientras que las tres clases de EPP quedan por debajo del 9 por ciento cada una. `gloves` es la más difícil de reforzar (su diversidad de origen es limitada), y por eso se sumaron los datasets D4 y D5 específicamente de guantes.
 
-Los **pesos entrenados (`*.pt`) tampoco se versionan.** Se regeneran al ejecutar el entrenamiento (quedan en `runs/detect/`), o pueden solicitarse aparte.
+Sí se incluye el **modelo final entrenado** (`runs/detect/yolo26s_ppe/weights/best.pt`, unos 20 MB) para que el Flujo B funcione sin reentrenar. El resto de pesos intermedios no se versiona y se regenera al ejecutar el entrenamiento.
 
 ---
 
-Hay dos formas de usar el proyecto según lo que se quiera hacer: reproducir todo el experimento desde cero (Flujo A) o solamente probar el sistema con un modelo ya entrenado (Flujo B).
+## Cómo probar y reproducir el proyecto
+
+Hay dos formas de usar el proyecto según lo que se quiera hacer. Reproducir todo el experimento desde cero (Flujo A), o simplemente probar el sistema con el modelo ya entrenado que viene incluido (Flujo B).
 
 ### Flujo A — Reproducir el experimento completo (entrenar desde cero)
 
@@ -161,10 +167,10 @@ Parámetros de entrenamiento: `epochs=50`, `batch=16`, `imgsz=768`, `seed=42`.
 
 ### Flujo B — Solo probar el modelo (sin entrenar)
 
-Si solo quieres ver el sistema funcionando y no reentrenar nada, no hace falta descargar los datasets ni ejecutar los notebooks. Basta con un modelo ya entrenado y la aplicación de demostración:
+Si solo quieres ver el sistema funcionando y no reentrenar nada, no hace falta descargar los datasets ni ejecutar los notebooks. Basta con las dependencias y la aplicación de demostración, porque el modelo final ya viene incluido en el repositorio.
 
 1. Instalar las dependencias (ver *Instalación*).
-2. Colocar el modelo entrenado en `runs/detect/yolo26s_ppe/weights/best.pt`. Este archivo `.pt` no se versiona (ver *Datasets*); se obtiene ejecutando el Flujo A o se solicita aparte.
+2. El modelo final yolo26s ya está en el repositorio, en `runs/detect/yolo26s_ppe/weights/best.pt`, así que no hay que descargar nada más.
 3. Lanzar la demo interactiva (subir imagen, subir video o cámara en vivo) con el veredicto en pantalla:
 
 ```bash
@@ -186,8 +192,6 @@ Se entrenaron dos variantes de YOLO26 con *fine-tuning*: **yolo26n** (nano, orie
 | Velocidad | 82 FPS | 81 FPS | ≥ 25 FPS |
 
 yolo26n no alcanza el umbral de recall, mientras que yolo26s cumple todos los umbrales a prácticamente la misma velocidad. Por eso **el sistema adopta yolo26s como modelo final**. La clase `gloves` es el punto más débil (menor diversidad de origen) y se opera con un umbral de confianza más bajo, dado que en seguridad laboral un guante no detectado es más costoso que un falso positivo.
-
-El recall de `gloves` figura en la tabla como métrica de diagnóstico por clase, no como criterio de aprobación, por eso su columna de umbral queda vacía. Los umbrales del proyecto se definen sobre las métricas agregadas (mAP@50, recall, F1 y velocidad), que son las que deciden si el modelo se acepta.
 
 ---
 

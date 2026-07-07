@@ -26,6 +26,8 @@ Desktop.ini
 # Modelos entrenados (pesados)
 *.pt
 *.onnx
+# Excepcion: el modelo final si se versiona para poder correr el demo
+!runs/detect/yolo26s_ppe/weights/best.pt
 
 # IDE
 .vscode/
